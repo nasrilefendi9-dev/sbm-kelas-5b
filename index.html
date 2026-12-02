@@ -1,0 +1,600 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Alat Musik Tradisional Melayu - Kelas 6</title>
+  <style>
+    :root {
+      --hijau-melayu: #0b6643;
+      --hijau-gelap: #06442c;
+      --kuning-emas: #f2b705;
+      --krem-lembut: #fdfaf2;
+      --putih: #ffffff;
+      --teks: #1f2937;
+      --abu: #6b7280;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    body {
+      background-color: var(--krem-lembut);
+      color: var(--teks);
+      line-height: 1.6;
+    }
+
+    header {
+      background: linear-gradient(135deg, var(--hijau-gelap), var(--hijau-melayu));
+      color: var(--putih);
+      padding: 1.5rem 1rem;
+      text-align: center;
+      border-bottom: 5px solid var(--kuning-emas);
+    }
+
+    header h1 {
+      font-size: 1.6rem;
+      margin-bottom: 0.3rem;
+    }
+
+    header p {
+      font-size: 0.95rem;
+      opacity: 0.95;
+    }
+
+    .badge-cp {
+      display: inline-block;
+      background-color: var(--kuning-emas);
+      color: var(--hijau-gelap);
+      font-weight: bold;
+      font-size: 0.8rem;
+      padding: 0.3rem 0.8rem;
+      border-radius: 20px;
+      margin-top: 0.6rem;
+    }
+
+    nav {
+      display: flex;
+      justify-content: center;
+      gap: 0.5rem;
+      background-color: var(--putih);
+      padding: 0.75rem;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    nav button {
+      flex: 1;
+      max-width: 180px;
+      padding: 0.65rem 0.5rem;
+      border: 2px solid var(--hijau-melayu);
+      background-color: var(--putih);
+      color: var(--hijau-melayu);
+      font-weight: bold;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: all 0.2s;
+      font-size: 0.9rem;
+    }
+
+    nav button.active,
+    nav button:hover {
+      background-color: var(--hijau-melayu);
+      color: var(--putih);
+    }
+
+    main {
+      max-width: 960px;
+      margin: 1.5rem auto;
+      padding: 0 1rem 3rem;
+    }
+
+    .section {
+      display: none;
+    }
+
+    .section.active {
+      display: block;
+      animation: fadeIn 0.3s ease;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .grid-alat {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1.2rem;
+      margin-top: 1rem;
+    }
+
+    .card {
+      background: var(--putih);
+      border-radius: 12px;
+      padding: 1.2rem;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.06);
+      border-top: 4px solid var(--kuning-emas);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .card h3 {
+      color: var(--hijau-melayu);
+      margin-bottom: 0.4rem;
+      font-size: 1.2rem;
+    }
+
+    .tag-jenis {
+      display: inline-block;
+      font-size: 0.75rem;
+      background: #e6f4ee;
+      color: var(--hijau-gelap);
+      padding: 0.2rem 0.6rem;
+      border-radius: 6px;
+      font-weight: 600;
+      margin-bottom: 0.7rem;
+    }
+
+    .card p {
+      font-size: 0.92rem;
+      margin-bottom: 0.6rem;
+    }
+
+    .btn-bunyi {
+      margin-top: 0.6rem;
+      padding: 0.6rem;
+      background-color: var(--kuning-emas);
+      color: var(--hijau-gelap);
+      border: none;
+      border-radius: 8px;
+      font-weight: bold;
+      cursor: pointer;
+      width: 100%;
+    }
+
+    .btn-bunyi:active {
+      transform: scale(0.98);
+    }
+
+    /* Kuis & Integrasi Google */
+    .box-panel {
+      background: var(--putih);
+      padding: 1.5rem;
+      border-radius: 12px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
+      margin-bottom: 1.2rem;
+    }
+
+    .form-group {
+      margin-bottom: 1rem;
+    }
+
+    .form-group label {
+      display: block;
+      font-weight: bold;
+      margin-bottom: 0.3rem;
+      font-size: 0.9rem;
+    }
+
+    .form-group input {
+      width: 100%;
+      padding: 0.65rem;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      font-size: 1rem;
+    }
+
+    .soal-item {
+      margin-bottom: 1.3rem;
+      padding-bottom: 1rem;
+      border-bottom: 1px solid #e5e7eb;
+    }
+
+    .soal-item p {
+      font-weight: 600;
+      margin-bottom: 0.6rem;
+    }
+
+    .opsi-label {
+      display: block;
+      padding: 0.55rem 0.8rem;
+      margin-bottom: 0.4rem;
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+
+    .opsi-label input {
+      margin-right: 0.5rem;
+    }
+
+    .btn-utama {
+      background-color: var(--hijau-melayu);
+      color: var(--putih);
+      border: none;
+      padding: 0.8rem 1.2rem;
+      border-radius: 8px;
+      font-weight: bold;
+      font-size: 1rem;
+      cursor: pointer;
+      width: 100%;
+      margin-top: 0.5rem;
+    }
+
+    .btn-sekunder {
+      background-color: #1d4ed8;
+      color: var(--putih);
+      border: none;
+      padding: 0.75rem 1rem;
+      border-radius: 8px;
+      font-weight: bold;
+      cursor: pointer;
+      margin-top: 0.6rem;
+      width: 100%;
+    }
+
+    .hasil-box {
+      display: none;
+      margin-top: 1.2rem;
+      padding: 1rem;
+      border-radius: 10px;
+      background: #ecfdf5;
+      border: 2px solid var(--hijau-melayu);
+    }
+
+    .info-guru {
+      font-size: 0.88rem;
+      background: #fffbeb;
+      border-left: 4px solid var(--kuning-emas);
+      padding: 1rem;
+      border-radius: 6px;
+      margin-top: 1rem;
+    }
+
+    code {
+      background: #f1f5f9;
+      padding: 0.15rem 0.35rem;
+      border-radius: 4px;
+      font-size: 0.85rem;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>Seni Musik Tradisional Melayu</h1>
+    <p>Media Pembelajaran Interaktif Kelas 6 SD</p>
+    <span class="badge-cp">CP: Memahami Alat Musik Tradisional Melayu</span>
+  </header>
+
+  <nav>
+    <button class="active" onclick="bukaTab('materi', this)">1. Jelajah Alat Musik</button>
+    <button onclick="bukaTab('kuis', this)">2. Kuis & Rekap Nilai</button>
+    <button onclick="bukaTab('panduan', this)">3. Tautan Google</button>
+  </nav>
+
+  <main>
+    <!-- TAB 1: MATERI INTERAKTIF -->
+    <section id="materi" class="section active">
+      <h2>Mengenal Ragam Alat Musik Melayu</h2>
+      <p>Ketuk tombol <strong>Dengar Simulasi Bunyi</strong> pada setiap kartu untuk merasakan karakter nada alat musik tradisional Melayu.</p>
+
+      <div class="grid-alat" id="daftar-alat"></div>
+    </section>
+
+    <!-- TAB 2: KUIS EVALUASI -->
+    <section id="kuis" class="section">
+      <div class="box-panel">
+        <h2>Evaluasi Pemahaman Siswa</h2>
+        <p style="margin-bottom: 1rem; color: var(--abu);">Isi identitas terlebih dahulu sebelum menjawab soal.</p>
+
+        <div class="form-group">
+          <label for="namaSiswa">Nama Lengkap Siswa:</label>
+          <input type="text" id="namaSiswa" placeholder="Contoh: Ahmad Zaki" />
+        </div>
+        <div class="form-group">
+          <label for="kelasSiswa">Kelas:</label>
+          <input type="text" id="kelasSiswa" value="6" />
+        </div>
+
+        <div id="wadah-soal"></div>
+
+        <button class="btn-utama" onclick="periksaKuis()">Selesai & Lihat Nilai</button>
+
+        <div id="hasilKuis" class="hasil-box">
+          <h3 id="teksSkor"></h3>
+          <p id="teksUmpanBalik" style="margin: 0.5rem 0;"></p>
+          <button class="btn-utama" onclick="kirimKeSpreadsheet()">Kirim Nilai ke Google Spreadsheet</button>
+          <button class="btn-sekunder" onclick="unduhUntukGoogleDocs()">Simpan Lembar Hasil (Siap Buka di Google Dokumen)</button>
+          <p id="statusKirim" style="margin-top: 0.6rem; font-weight: bold; font-size: 0.9rem;"></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 3: PANDUAN TAUTAN GOOGLE -->
+    <section id="panduan" class="section">
+      <div class="box-panel">
+        <h2>Menautkan ke Google Spreadsheet & Google Dokumen</h2>
+        <p style="margin-bottom: 0.8rem;">Agar nilai siswa otomatis masuk ke Google Spreadsheet milik Anda, ikuti langkah berikut:</p>
+        <ol style="margin-left: 1.3rem; margin-bottom: 1rem;">
+          <li>Buka <strong>Google Spreadsheet</strong> baru, lalu buat header di baris 1: <code>Waktu</code>, <code>Nama</code>, <code>Kelas</code>, <code>Skor</code>.</li>
+          <li>Klik menu <strong>Ekstensi &gt; Apps Script</strong>.</li>
+          <li>Hapus kode lama, tempel kode penerima data di bawah ini, lalu klik <strong>Terapkan (Deploy) &gt; Deployment baru &gt; Aplikasi Web</strong> (Akses: <em>Siapa saja / Anyone</em>).</li>
+          <li>Salin URL Web App yang muncul dan tempel pada variabel <code>GOOGLE_SCRIPT_URL</code> di dalam kode HTML ini.</li>
+        </ol>
+
+        <div class="info-guru">
+          <strong>Kode Google Apps Script (Salin ke Apps Script):</strong>
+          <pre style="overflow-x:auto; margin-top:0.5rem; background:#fff; padding:0.7rem; border-radius:6px;">
+function doPost(e) {
+  var sheet = SpreadsheetApp.getActiveSpreadsheet().getActiveSheet();
+  var data = JSON.parse(e.postData.contents);
+  sheet.appendRow([new Date(), data.nama, data.kelas, data.skor]);
+  return ContentService.createTextOutput("Berhasil");
+}</pre>
+        </div>
+
+        <div class="info-guru">
+          <strong>Integrasi Google Dokumen (LKPD / Referensi):</strong><br/>
+          Anda juga dapat menautkan materi bacaan tambahan atau LKPD dari Google Dokumen Anda melalui tautan di bawah ini:<br/>
+          <a href="https://docs.google.com" target="_blank" style="display:inline-block; margin-top:0.5rem; color:#0b6643; font-weight:bold;">Buka Google Dokumen Materi / LKPD Melayu &rarr;</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    // TEMPEL URL WEB APP GOOGLE APPS SCRIPT ANDA DI SINI:
+    const GOOGLE_SCRIPT_URL = "";
+
+    const dataAlatMusik = [
+      {
+        nama: "Gambus",
+        jenis: "Kordofon (Alat Musik Petik)",
+        cara: "Dipetik menggunakan jari atau plektrum pada senarnya.",
+        fungsi: "Pembawa melodi utama dalam musik Zapin dan Ghazal Melayu.",
+        frekuensi: [293.66, 329.63, 392.00, 440.00],
+        tipeGelombang: "triangle"
+      },
+      {
+        nama: "Kompang",
+        jenis: "Membranofon (Alat Musik Pukul)",
+        cara: "Dipukul menggunakan telapak tangan secara berirama.",
+        fungsi: "Mengiringi arak-arakan pengantin, penyambutan tamu, dan marhaban.",
+        frekuensi: [130.81, 146.83, 130.81],
+        tipeGelombang: "sine"
+      },
+      {
+        nama: "Akordeon",
+        jenis: "Aerofon (Alat Musik Tiup/Pompa Udara)",
+        cara: "Ditarik dan didorong lipatannya sambil menekan tuts nada.",
+        fungsi: "Pengiring harmoni dan melodi pada lagu Langgam dan Joget Melayu.",
+        frekuensi: [261.63, 329.63, 392.00],
+        tipeGelombang: "sawtooth"
+      },
+      {
+        nama: "Nafiri",
+        jenis: "Aerofon (Alat Musik Tiup)",
+        cara: "Ditiup pada bagian pangkalnya sehingga menghasilkan bunyi nyaring.",
+        fungsi: "Alat musik kebesaran istana Kesultanan Melayu (Nobat).",
+        frekuensi: [523.25, 587.33],
+        tipeGelombang: "sawtooth"
+      },
+      {
+        nama: "Tetawak / Gong",
+        jenis: "Idiofon (Alat Musik Pukul Logam)",
+        cara: "Dipukul pada bagian pencu (tonjolan tengah) memakai pemukul berlapis kain.",
+        fungsi: "Penanda ketukan akhir kalimat lagu dan pengatur tempo ensambel.",
+        frekuensi: [98.00, 92.50],
+        tipeGelombang: "sine"
+      },
+      {
+        nama: "Gendang Panjang",
+        jenis: "Membranofon (Alat Musik Pukul Dua Sisi)",
+        cara: "Dipukul kedua sisi kulitnya dengan tangan atau pemukul rotan.",
+        fungsi: "Pengatur dinamika dan tempo dalam pertunjukan Mak Yong maupun Silat.",
+        frekuensi: [110.00, 164.81, 110.00],
+        tipeGelombang: "triangle"
+      }
+    ];
+
+    const dataSoal = [
+      {
+        tanya: "1. Alat musik petik khas Melayu yang sering menjadi pembawa melodi utama pada tarian Zapin adalah...",
+        opsi: ["Kompang", "Gambus", "Nafiri", "Tetawak"],
+        benar: 1
+      },
+      {
+        tanya: "2. Berdasarkan sumber bunyinya, Kompang dan Gendang Panjang termasuk ke dalam kelompok alat musik...",
+        opsi: ["Kordofon", "Aerofon", "Membranofon", "Idiofon"],
+        benar: 2
+      },
+      {
+        tanya: "3. Alat musik tiup panjang yang merupakan bagian penting dari ensambel musik istana (Nobat) Melayu adalah...",
+        opsi: ["Nafiri", "Akordeon", "Gambus", "Rebab"],
+        benar: 0
+      },
+      {
+        tanya: "4. Bagaimana cara memainkan alat musik Akordeon dalam pertunjukan Joget Melayu?",
+        opsi: [
+          "Dipetik senarnya sambil digoyangkan",
+          "Dipukul bagian tengahnya menggunakan kayu",
+          "Ditarik dan didorong lipatannya sambil menekan tuts",
+          "Digesek menggunakan busur kayu"
+        ],
+        benar: 2
+      },
+      {
+        tanya: "5. Fungsi utama Tetawak (Gong) dalam permainan musik tradisional Melayu adalah...",
+        opsi: [
+          "Sebagai pembawa melodi tinggi",
+          "Sebagai penanda ketukan akhir kalimat lagu",
+          "Sebagai pengiring vokal tunggal",
+          "Sebagai pengganti suara seruling"
+        ],
+        benar: 1
+      }
+    ];
+
+    let skorTerakhir = 0;
+
+    // Render Kartu Alat Musik
+    const daftarAlatEl = document.getElementById("daftar-alat");
+    dataAlatMusik.forEach((item, idx) => {
+      const card = document.createElement("div");
+      card.className = "card";
+      card.innerHTML = `
+        <div>
+          <h3>${item.nama}</h3>
+          <span class="tag-jenis">${item.jenis}</span>
+          <p><strong>Cara Memainkan:</strong> ${item.cara}</p>
+          <p><strong>Fungsi:</strong> ${item.fungsi}</p>
+        </div>
+        <button class="btn-bunyi" onclick="putarSimulasi(${idx})">Dengar Simulasi Bunyi</button>
+      `;
+      daftarAlatEl.appendChild(card);
+    });
+
+    // Render Soal Kuis
+    const wadahSoalEl = document.getElementById("wadah-soal");
+    dataSoal.forEach((s, i) => {
+      const div = document.createElement("div");
+      div.className = "soal-item";
+      let opsiHTML = "";
+      s.opsi.forEach((op, j) => {
+        opsiHTML += `
+          <label class="opsi-label">
+            <input type="radio" name="soal_${i}" value="${j}" /> ${op}
+          </label>
+        `;
+      });
+      div.innerHTML = `<p>${s.tanya}</p>${opsiHTML}`;
+      wadahSoalEl.appendChild(div);
+    });
+
+    // Navigasi Tab
+    function bukaTab(idTab, btn) {
+      document.querySelectorAll(".section").forEach(sec => sec.classList.remove("active"));
+      document.querySelectorAll("nav button").forEach(b => b.classList.remove("active"));
+      document.getElementById(idTab).classList.add("active");
+      btn.classList.add("active");
+    }
+
+    // Simulasi Bunyi dengan Web Audio API
+    function putarSimulasi(index) {
+      const AudioCtx = window.AudioContext || window.webkitAudioContext;
+      const ctx = new AudioCtx();
+      const item = dataAlatMusik[index];
+
+      item.frekuensi.forEach((freq, i) => {
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = item.tipeGelombang;
+        osc.frequency.setValueAtTime(freq, ctx.currentTime + i * 0.25);
+
+        gain.gain.setValueAtTime(0.3, ctx.currentTime + i * 0.25);
+        gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + i * 0.25 + 0.45);
+
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+
+        osc.start(ctx.currentTime + i * 0.25);
+        osc.stop(ctx.currentTime + i * 0.25 + 0.45);
+      });
+    }
+
+    // Penilaian Kuis
+    function periksaKuis() {
+      const nama = document.getElementById("namaSiswa").value.trim();
+      if (!nama) {
+        alert("Silakan isi Nama Lengkap Siswa terlebih dahulu.");
+        return;
+      }
+
+      let benar = 0;
+      dataSoal.forEach((s, i) => {
+        const dipilih = document.querySelector(`input[name="soal_${i}"]:checked`);
+        if (dipilih && parseInt(dipilih.value) === s.benar) {
+          benar++;
+        }
+      });
+
+      skorTerakhir = Math.round((benar / dataSoal.length) * 100);
+      const hasilBox = document.getElementById("hasilKuis");
+      document.getElementById("teksSkor").textContent = `Nilai ${nama}: ${skorTerakhir} / 100`;
+      document.getElementById("teksUmpanBalik").textContent =
+        skorTerakhir >= 80
+          ? "Hebat! Kamu sudah memahami beragam alat musik tradisional Melayu dengan sangat baik."
+          : "Terus berlatih! Coba pelajari kembali kartu materi alat musik Melayu di tab pertama.";
+
+      hasilBox.style.display = "block";
+    }
+
+    // Kirim ke Google Spreadsheet via Apps Script
+    function kirimKeSpreadsheet() {
+      const statusEl = document.getElementById("statusKirim");
+      const nama = document.getElementById("namaSiswa").value.trim();
+      const kelas = document.getElementById("kelasSiswa").value.trim();
+
+      if (!GOOGLE_SCRIPT_URL) {
+        statusEl.style.color = "#b45309";
+        statusEl.textContent =
+          "URL Google Spreadsheet belum diisi oleh guru. Lihat tab '3. Tautan Google' untuk cara menautkannya.";
+        return;
+      }
+
+      statusEl.style.color = "#0b6643";
+      statusEl.textContent = "Mengirim nilai ke Google Spreadsheet...";
+
+      fetch(GOOGLE_SCRIPT_URL, {
+        method: "POST",
+        mode: "no-cors",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ nama: nama, kelas: kelas, skor: skorTerakhir })
+      })
+        .then(() => {
+          statusEl.textContent = "Nilai berhasil terkirim ke Google Spreadsheet!";
+        })
+        .catch(() => {
+          statusEl.style.color = "#dc2626";
+          statusEl.textContent = "Gagal mengirim. Periksa koneksi internet Anda.";
+        });
+    }
+
+    // Simpan Hasil sebagai File Dokumen (.doc) agar bisa langsung dibuka di Google Dokumen
+    function unduhUntukGoogleDocs() {
+      const nama = document.getElementById("namaSiswa").value.trim() || "Siswa";
+      const kelas = document.getElementById("kelasSiswa").value.trim() || "6";
+      const konten = `
+        <html xmlns:o='urn:schemas-microsoft-com:office:office' xmlns:w='urn:schemas-microsoft-com:office:word' xmlns='http://www.w3.org/TR/REC-html40'>
+        <head><meta charset='utf-8'><title>Hasil Belajar Seni Budaya Melayu</title></head>
+        <body>
+          <h2>Lembar Hasil Evaluasi - Seni Musik Tradisional Melayu</h2>
+          <p><strong>Nama Siswa:</strong> ${nama}</p>
+          <p><strong>Kelas:</strong> ${kelas}</p>
+          <p><strong>Capaian Pembelajaran:</strong> Memahami alat musik tradisional Melayu</p>
+          <p><strong>Nilai Akhir:</strong> ${skorTerakhir} / 100</p>
+          <p><strong>Tanggal:</strong> ${new Date().toLocaleDateString('id-ID')}</p>
+        </body>
+        </html>
+      `;
+      const blob = new Blob(['\ufeff', konten], { type: 'application/msword' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = `Hasil_Seni_Melayu_${nama.replace(/\s+/g, "_")}.doc`;
+      a.click();
+    }
+  </script>
+</body>
+</html>
